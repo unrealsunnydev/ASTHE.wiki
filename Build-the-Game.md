@@ -1,5 +1,17 @@
 # Building
 
+## **Summary**
+1. [Requirements](#requirements)
+2. [Environment Setup](#environment-setup)<br>
+  a. [Windows](#windows)<br>
+  b. [Linux](#linux)
+3. [Compiling](#compiling)
+4. [PowerShell Scripts Usage](#powershell-scripts-usage)<br>
+  a. [Double-click]()<br>
+  b. [Using PowerShell Terminal](#using-powershell-terminal)<br>
+  c. [Script Parameters](#script-parameters)<br>
+5. [Useful Tips & Extras](#useful-tips--extras)
+
 ## Requirements
 
 | Name | Version | Recommended Version | Description |
@@ -9,7 +21,7 @@
 
 ## Environment Setup
 
-**Windows**:
+### Windows
 Install **Microsoft Visual Studio 16  Build Tools (2019)** or newer with these optional features enabled:
  - Windows 10 SDK (`10.0.19041` or higher)
  - MSVC v142 - VS 2019 C++ x64/x86 build tools (latest)
@@ -17,16 +29,40 @@ Install **Microsoft Visual Studio 16  Build Tools (2019)** or newer with these o
 Optionally, you can use the PowerShell terminal to automate
 the setup to you. [Read about it in this section!](#powershell-scripts-usage)
 
-**Linux**:
+If you prefer to not use the PowerShell scripts, you can run these commands on Command Prompt/PowerShell Desktop:
+
+```bash
+haxelib --global install hmm
+haxelib --global run hmm install
+```
+> [!TIP]
+> You don't need to run `haxelib run lime setup windows`, the only requirement is VS BuildTools with optional features.
+
+### Linux
 
 After installing Haxe, run these commands on the terminal
 (be sure that the working directory is the project's one!)
 
-```
+```bash
 haxelib --global install hmm
 haxelib --global run hmm install
 haxelib run lime setup linux
 ```
+
+> [!WARNING]
+> The game will not compile if you forget to run `haxelib run lime setup linux`.
+
+## Compiling
+
+After the setup is done, you will only need to run on this command on the terminal
+
+```bash
+haxelib run lime test cpp
+```
+
+`CPP` compiles for Windows/Linux/macOS which changes depending on the host OS compiler, you can change `cpp` to the platform you want, but be sure it is listed **[in the Lime supported platforms list](https://lime.openfl.org/docs/getting-started/targets/).**
+
+If you are tired of typing `haxelib run` at the start, you can run `haxelib run lime setup` to use lime without depending on Haxelib!
 
 ## PowerShell Scripts Usage
 
